@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You — Your First Thirty Days | The Boss in Pajamas</title>
+<meta name="description" content="Thank you for purchasing The 90-Day Turnaround — First Thirty Days from The Boss in Pajamas. Your download appears on this page.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="logo-mini.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0d0b0e;
+    --gold:#c9a24b;
+    --gold-light:#e6c87a;
+    --blush:#e3a7ae;
+    --cream:#f6ecdc;
+    --muted:#cbbfa9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Jost',sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:48px 20px 40px;
+    background-image:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,162,75,.14), transparent 60%);
+  }
+  .logo{width:min(240px,60vw);height:auto;border-radius:50%;box-shadow:0 0 0 2px rgba(201,162,75,.45), 0 24px 60px rgba(0,0,0,.6);}
+  h1{
+    font-family:'Playfair Display',serif;font-weight:700;
+    font-size:clamp(1.9rem,5.6vw,2.9rem);color:var(--gold-light);
+    letter-spacing:.02em;margin-top:30px;max-width:720px;
+  }
+  .card{
+    margin-top:36px;width:min(640px,100%);
+    border:1px solid rgba(201,162,75,.55);
+    background:linear-gradient(180deg, rgba(201,162,75,.10), rgba(201,162,75,.04));
+    border-radius:14px;padding:30px 30px 34px;
+  }
+  .card p{font-weight:300;line-height:1.65;color:var(--cream);margin-top:12px;}
+  .card p:first-child{margin-top:0;}
+  #order-line{color:var(--muted);font-size:.92rem;}
+  #download-slot{
+    margin-top:26px;border:1px dashed rgba(201,162,75,.55);border-radius:10px;
+    padding:22px 18px;background:rgba(0,0,0,.25);
+  }
+  #download-slot .big{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold-light);font-weight:700;}
+  #download-btn{
+    display:none;margin:16px auto 0;padding:13px 30px;border-radius:999px;
+    border:1px solid var(--gold);color:var(--gold-light);background:rgba(201,162,75,.05);
+    font-family:'Jost',sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    font-size:.9rem;cursor:pointer;transition:all .2s ease;
+  }
+  #download-btn:hover{background:var(--gold);color:var(--black);}
+  #download-status{color:var(--muted);font-size:.95rem;}
+  .home{margin-top:36px;}
+  .home a{color:var(--gold);text-decoration:none;font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;}
+  .home a:hover{text-decoration:underline;}
+  footer{margin-top:auto;padding-top:52px;color:#8d8171;font-size:.88rem;font-weight:300;line-height:1.7;}
+  footer a{color:var(--gold);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+  <img class="logo" src="logo-main.webp" alt="The Boss in Pajamas logo — a woman in leopard pajamas working on a laptop from a pink couch">
+
+  <h1>You're in.</h1>
+
+  <div class="card">
+    <p>Your payment went through and your Boss in Pajamas Daily Journal Keeper binder is in the shipping queue.</p>
+    <p id="order-line"></p>
+
+    <!-- ============================================================
+         DOWNLOAD SLOT — EMPTY ON PURPOSE (Melynda's ruling, Dec 31, 2026)
+         No book PDF is hosted, uploaded, or linked until Melynda releases
+         the finished First Thirty Days herself. When she releases it:
+         1. Upload the base PDF to this repo under an unguessable filename.
+         2. Set BASE_PDF_URL in the script below to that filename.
+         Nothing else on this page needs to change — the stamping code
+         below will stamp each buyer's copy in their own browser.
+         ============================================================ -->
+    <div id="download-slot">
+      <div class="big">Your First Thirty Days</div>
+      <p id="download-status">Your copy is being prepared. When your download is ready, it will appear right here on this page — and if you bought before release, it arrives the moment the finished First Thirty Days is released. Keep this page's order number handy, and watch your email: if you haven't downloaded within a day, we'll send your link again.</p>
+      <button id="download-btn" type="button">Download My Copy</button>
+    </div>
+
+    <p>The rest of the ninety days is delivered January 31, 2027, at no extra charge. Live-along updates follow by email.</p>
+    <p>Questions? Email <a href="mailto:info@thebossinpajamas.com" style="color:var(--gold);">info@thebossinpajamas.com</a>.</p>
+  </div>
+
+  <div class="home"><a href="index.html">&larr; The Boss in Pajamas</a></div>
+
+  <footer>
+    &#128231; <a href="mailto:info@thebossinpajamas.com">info@thebossinpajamas.com</a><br>
+    &copy; 2026 The Boss in Pajamas. All rights reserved.
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+  // ================================================================
+  // BASE PDF — PLACEHOLDER, LEFT EMPTY ON PURPOSE (Dec 31, 2026 ruling)
+  // Do NOT fill this in until Melynda releases the finished First
+  // Thirty Days. Then set it to the base PDF's unguessable filename,
+  // e.g. 'tbip-first30-x7q9....pdf'. The base PDF must never be linked
+  // from any public page; this page fetches it only to stamp a copy.
+  // NOTE: an unguessable URL is obscurity, not access control — anyone
+  // with the direct URL could fetch the unstamped base. True access
+  // control needs a backend, which is Melynda's call.
+  // ================================================================
+  var BASE_PDF_URL = '';
+
+  function getOrder() {
+    try {
+      var raw = sessionStorage.getItem('bossOrder');
+      if (raw) { return JSON.parse(raw); }
+    } catch (e) {}
+    var m = /[?&]order=([^&]+)/.exec(window.location.search);
+    return { orderId: m ? decodeURIComponent(m[1]) : '', name: '', email: '' };
+  }
+
+  // Stamp the buyer's name, email, and order number on the cover and in
+  // every page footer, in the buyer's own browser (pdf-lib). Returns a
+  // Blob of the stamped PDF. Tested Dec 31, 2026 against a local dummy
+  // PDF only — never against a live book file.
+  async function stampPdf(baseBytes, buyer) {
+    var PDFLib = window.PDFLib;
+    var pdfDoc = await PDFLib.PDFDocument.load(baseBytes);
+    var font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+    var fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    var pages = pdfDoc.getPages();
+    var licenseLine = 'Licensed to ' + buyer.name + (buyer.email ? ' · ' + buyer.email : '') + ' · Order ' + buyer.orderId;
+    pages.forEach(function(page, i) {
+      var size = page.getSize();
+      page.drawText(licenseLine, {
+        x: 36, y: 18, size: 7, font: font,
+        color: PDFLib.rgb(0.45, 0.45, 0.45)
+      });
+      if (i === 0) {
+        page.drawText('This copy is licensed to:', {
+          x: 36, y: size.height - 54, size: 11, font: font,
+          color: PDFLib.rgb(0.2, 0.2, 0.2)
+        });
+        page.drawText(buyer.name, {
+          x: 36, y: size.height - 74, size: 16, font: fontBold,
+          color: PDFLib.rgb(0.2, 0.2, 0.2)
+        });
+        page.drawText(licenseLine, {
+          x: 36, y: size.height - 92, size: 9, font: font,
+          color: PDFLib.rgb(0.2, 0.2, 0.2)
+        });
+      }
+    });
+    var stamped = await pdfDoc.save();
+    return new Blob([stamped], { type: 'application/pdf' });
+  }
+
+  async function prepareDownload() {
+    var status = document.getElementById('download-status');
+    var btn = document.getElementById('download-btn');
+    var buyer = getOrder();
+    if (!BASE_PDF_URL) {
+      // Download slot intentionally empty until Melynda's release.
+      return;
+    }
+    if (!buyer.name || !buyer.orderId) {
+      status.textContent = 'We could not find your order details in this browser tab. Email info@thebossinpajamas.com with your PayPal order number and we will get your copy to you.';
+      return;
+    }
+    status.textContent = 'Preparing your stamped copy…';
+    try {
+      var resp = await fetch(BASE_PDF_URL);
+      if (!resp.ok) { throw new Error('fetch failed'); }
+      var baseBytes = await resp.arrayBuffer();
+      var blob = await stampPdf(baseBytes, buyer);
+      var url = URL.createObjectURL(blob);
+      btn.style.display = 'inline-block';
+      status.textContent = 'Your copy is stamped with your name and order number, as agreed. Tap the button to download it.';
+      btn.addEventListener('click', function() {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'The-90-Day-Turnaround-First-Thirty-Days.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+    } catch (e) {
+      status.textContent = 'Something went wrong preparing your copy. Nothing is lost — email info@thebossinpajamas.com with your PayPal order number and we will send your copy.';
+    }
+  }
+
+  (function init() {
+    var buyer = getOrder();
+    if (buyer.orderId) {
+      document.getElementById('order-line').textContent = 'Order ' + buyer.orderId;
+    }
+    prepareDownload();
+  })();
+</script>
+
+</body>
+</html>

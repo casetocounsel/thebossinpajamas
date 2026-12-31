@@ -161,6 +161,26 @@
   }
   footer a{color:var(--gold);text-decoration:none;}
   footer a:hover{text-decoration:underline;}
+
+  .agreement{
+    margin-top:26px;text-align:left;border:1px solid rgba(201,162,75,.35);
+    border-radius:10px;padding:20px 20px 8px;background:rgba(0,0,0,.25);
+  }
+  .agreement h3{font-family:'Playfair Display',serif;color:var(--gold-light);font-weight:700;font-size:1.15rem;margin-bottom:10px;}
+  .agreement p{font-weight:300;line-height:1.6;color:var(--cream);margin-bottom:12px;font-size:.97rem;}
+  .agreement label{display:block;font-weight:400;color:var(--cream);margin:14px 0 6px;font-size:.95rem;}
+  .agreement input[type="text"]{
+    width:100%;padding:11px 12px;border-radius:8px;border:1px solid rgba(201,162,75,.5);
+    background:#0d0b0e;color:var(--cream);font-family:'Jost',sans-serif;font-size:1rem;
+  }
+  .agreement .row{display:flex;gap:10px;}
+  .agreement .row > div{flex:1;}
+  .agree-check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 14px;}
+  .agree-check input{margin-top:4px;transform:scale(1.25);}
+  .agree-check span{font-weight:400;line-height:1.5;}
+  #agreement-msg{display:none;color:var(--blush);font-weight:400;line-height:1.5;margin:6px 0 12px;}
+  #paypal-wrap.locked{opacity:.35;pointer-events:none;filter:grayscale(.4);}
+  #paypal-note{font-size:.9rem;color:var(--muted);font-weight:300;margin-top:10px;line-height:1.5;}
 </style>
 </head>
 <body>
@@ -184,7 +204,47 @@
     </ul>
     <p class="fineprint">All sales are final — no refunds. PayPal collects your mailing address during checkout so your binder can be shipped.</p>
 
+
+    <div class="agreement" id="agreement">
+      <h3>Before you buy, please read and agree:</h3>
+      <p>I am purchasing <strong>The 90-Day Turnaround — First Thirty Days (Stay-at-Home Edition, Founding Live-Along)</strong> from Boss in Pajamas for <strong>$57</strong>.</p>
+      <p>I understand what I am buying: a digital program (PDF) plus the Boss in Pajamas Daily Journal Keeper — a binder for my own notes, bills, and papers — which is a gift and ships to the address I enter below.</p>
+      <p><strong>All sales are final. There are no refunds</strong> — not for changing my mind, not for not finishing the program, and not for any other reason. I have read the description of this program and I am buying it with that understanding.</p>
+      <p><strong>This copy is licensed to me personally, in my name.</strong> It is for my personal use only. I will not share it, forward it, post it, give it away, or resell it, in whole or in part. My copy carries my name, my email, and my order number.</p>
+      <p>Founding copies are delivered December 31, 2026, so I can read the opening before Day One, January 1, 2027. The next sixty days of the program will be delivered January 31, 2027. My binder ships on purchase to the address I provide, and I am responsible for that address being correct.</p>
+      <p>By typing my name below and completing this purchase, I agree to these terms.</p>
+
+      <label for="agr-name">Full name (your signature)</label>
+      <input type="text" id="agr-name" autocomplete="name" placeholder="Type your full name">
+
+      <label for="agr-street">Shipping address for my binder — street address</label>
+      <input type="text" id="agr-street" autocomplete="street-address" placeholder="Street address">
+      <div class="row">
+        <div>
+          <label for="agr-city">City</label>
+          <input type="text" id="agr-city" autocomplete="address-level2" placeholder="City">
+        </div>
+        <div>
+          <label for="agr-state">State</label>
+          <input type="text" id="agr-state" autocomplete="address-level1" placeholder="State">
+        </div>
+        <div>
+          <label for="agr-zip">ZIP code</label>
+          <input type="text" id="agr-zip" autocomplete="postal-code" placeholder="ZIP">
+        </div>
+      </div>
+
+      <div class="agree-check">
+        <input type="checkbox" id="agr-agree">
+        <span><label for="agr-agree" style="margin:0;display:inline;">I have read this and I agree — all sales are final.</label></span>
+      </div>
+      <p id="agreement-msg">Please type your full name, enter the shipping address for your binder, and check the agreement box before paying.</p>
+    </div>
+
+    <div id="paypal-wrap" class="locked">
     <div id="paypal-button-container"></div>
+    </div>
+    <p id="paypal-note">The PayPal button unlocks once the agreement above is complete — your typed name, your binder shipping address, and the agreement box.</p>
     <p id="pay-error">Something went wrong with checkout. Nothing was charged. Please try again, or email <a href="mailto:info@thebossinpajamas.com" style="color:var(--gold);">info@thebossinpajamas.com</a>.</p>
 
     <div id="thanks">
@@ -209,17 +269,74 @@
 
 <script src="https://www.paypal.com/sdk/js?client-id=BAApjVutHyAY-RMwg0Tmjp5NWAYfTHEPqR62H00_5CbZ8x1pM7MkaPv7AtmRDbNp1-lvV9RVWF33p2fSwg&currency=USD"></script>
 <script>
+  function agreementData() {
+    return {
+      name: document.getElementById('agr-name').value.trim(),
+      street: document.getElementById('agr-street').value.trim(),
+      city: document.getElementById('agr-city').value.trim(),
+      state: document.getElementById('agr-state').value.trim(),
+      zip: document.getElementById('agr-zip').value.trim(),
+      agreed: document.getElementById('agr-agree').checked,
+      date: new Date().toISOString().slice(0, 10)
+    };
+  }
+  function agreementValid() {
+    var a = agreementData();
+    return a.name.length >= 2 && a.street && a.city && a.state && a.zip && a.agreed;
+  }
+  function refreshAgreementLock() {
+    var ok = agreementValid();
+    document.getElementById('paypal-wrap').classList.toggle('locked', !ok);
+    document.getElementById('paypal-note').style.display = ok ? 'none' : 'block';
+    if (ok) { document.getElementById('agreement-msg').style.display = 'none'; }
+  }
+  ['agr-name','agr-street','agr-city','agr-state','agr-zip','agr-agree'].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.addEventListener('input', refreshAgreementLock);
+    el.addEventListener('change', refreshAgreementLock);
+  });
+  refreshAgreementLock();
+
   paypal.Buttons({
     style: { layout: 'vertical', color: 'gold', shape: 'pill', label: 'paypal' },
+    onClick: function(data, actions) {
+      if (!agreementValid()) {
+        document.getElementById('agreement-msg').style.display = 'block';
+        document.getElementById('agreement').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return actions.reject();
+      }
+      return actions.resolve();
+    },
     createOrder: function(data, actions) {
+      if (!agreementValid()) {
+        document.getElementById('agreement-msg').style.display = 'block';
+        return actions.reject();
+      }
+      var a = agreementData();
+      // The typed signature + agreement date ride with the PayPal order record
+      // in custom_id (PayPal limit 127 characters), so the agreement is stored
+      // with the order itself. The binder shipping address entered above is
+      // sent as the order's shipping address, so it is on the PayPal record too.
+      var customId = ('AGR:' + a.name + '|' + a.date).slice(0, 127);
       return actions.order.create({
         intent: 'CAPTURE',
         purchase_units: [{
-          description: 'The 90-Day Turnaround — First Thirty Days (Stay-at-Home Edition, Founding Live-Along)',
-          amount: { value: '57.00', currency_code: 'USD' }
+          description: 'The 90-Day Turnaround \u2014 First Thirty Days (Stay-at-Home Edition, Founding Live-Along)',
+          custom_id: customId,
+          amount: { value: '57.00', currency_code: 'USD' },
+          shipping: {
+            name: { full_name: a.name },
+            address: {
+              address_line_1: a.street,
+              admin_area_2: a.city,
+              admin_area_1: a.state,
+              postal_code: a.zip,
+              country_code: 'US'
+            }
+          }
         }],
         application_context: {
-          shipping_preference: 'GET_FROM_FILE',
+          shipping_preference: 'SET_PROVIDED_ADDRESS',
           user_action: 'PAY_NOW',
           brand_name: 'The Boss in Pajamas'
         }
@@ -227,6 +344,7 @@
     },
     onApprove: function(data, actions) {
       return actions.order.capture().then(function(details) {
+        var a = agreementData();
         var affi_id_order = details.id;
         var affi_order_price = '57.00';
         var affi_order_coupons = '';
@@ -236,10 +354,19 @@
         script_affi.src = url_affi;
         document.getElementsByTagName("head")[0].appendChild(script_affi);
 
-        document.getElementById('paypal-button-container').style.display = 'none';
-        document.getElementById('order-line').textContent = 'Order ' + details.id;
-        document.getElementById('thanks').style.display = 'block';
-        document.getElementById('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Hand the buyer to the thank-you / download page. Order facts travel
+        // in sessionStorage (same tab only, never in a public URL) so the
+        // thank-you page can stamp the buyer's own copy there.
+        try {
+          sessionStorage.setItem('bossOrder', JSON.stringify({
+            orderId: details.id,
+            name: a.name,
+            email: (details.payer && details.payer.email_address) ? details.payer.email_address : '',
+            agreementDate: a.date,
+            street: a.street, city: a.city, state: a.state, zip: a.zip
+          }));
+        } catch (e) {}
+        window.location.href = 'thank-you.html?order=' + encodeURIComponent(details.id);
       });
     },
     onError: function(err) {
