@@ -107,16 +107,13 @@
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script>
   // ================================================================
-  // BASE PDF — PLACEHOLDER, LEFT EMPTY ON PURPOSE (Dec 31, 2026 ruling)
-  // Do NOT fill this in until Melynda releases the finished First
-  // Thirty Days. Then set it to the base PDF's unguessable filename,
-  // e.g. 'tbip-first30-x7q9....pdf'. The base PDF must never be linked
-  // from any public page; this page fetches it only to stamp a copy.
-  // NOTE: an unguessable URL is obscurity, not access control — anyone
-  // with the direct URL could fetch the unstamped base. True access
-  // control needs a backend, which is Melynda's call.
+  // DOWNLOAD GATE (Dec 31, 2026) — the book no longer sits at a public
+  // address. This page fetches it from the one-time gate, using the
+  // buyer's PayPal order ID: the gate serves the book ONCE per order
+  // and burns the ID, so a forwarded link is dead. If the gate refuses
+  // (already used), the buyer is told to email for a reset.
   // ================================================================
-  var BASE_PDF_URL = 'first30-k8x2m9q4w7z3.pdf';
+  var GATE_URL = 'https://boss-download-gate.broad-wildflower-2910.workers.dev';
 
   function getOrder() {
     try {
@@ -167,8 +164,8 @@
     var status = document.getElementById('download-status');
     var btn = document.getElementById('download-btn');
     var buyer = getOrder();
-    if (!BASE_PDF_URL) {
-      // Download slot intentionally empty until Melynda's release.
+    if (!GATE_URL || GATE_URL === 'GATE_URL_HERE') {
+      // Gate not wired yet.
       return;
     }
     if (!buyer.name || !buyer.orderId) {
@@ -177,7 +174,11 @@
     }
     status.textContent = 'Preparing your stamped copy…';
     try {
-      var resp = await fetch(BASE_PDF_URL);
+      var resp = await fetch(GATE_URL + '/book?order=' + encodeURIComponent(buyer.orderId));
+      if (resp.status === 403) {
+        status.textContent = 'This order\u2019s download has already been used. If you are the buyer and need your copy again, email info@thebossinpajamas.com with your PayPal order number and we will reset it for you.';
+        return;
+      }
       if (!resp.ok) { throw new Error('fetch failed'); }
       var baseBytes = await resp.arrayBuffer();
       var blob = await stampPdf(baseBytes, buyer);
